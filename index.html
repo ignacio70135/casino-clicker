@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main id="screen">
+      <header>
+        <h1 data-text="title"></h1>
+        <div class="stat" data-text="money"></div>
+        <div class="stat" data-text="rate"></div>
+        <div class="stat" data-text="fame"></div>
+      </header>
+      <aside id="panel">
+        <div class="tabs">
+          <button aria-pressed="true" data-text="upgrades"></button>
+          <button aria-pressed="false" data-text="unlocks"></button>
+          <button disabled data-text="bar"></button>
+        </div>
+        <h2 data-text="panel"></h2>
+      </aside>
+      <section id="scenes">
+        <canvas aria-hidden="true"></canvas>
+        <h2 data-text="casino"></h2>
+        <h2 data-text="slots"></h2>
+      </section>
+      <footer><strong data-text="news"></strong></footer>
+      <aside id="debug" hidden><h2 data-text="debug"></h2></aside>
+    </main>
+  </body>
+</html>
