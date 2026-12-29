@@ -73,6 +73,37 @@ try {
     await open("?debug=0");
     await open("?debug=1");
     await page.screenshot({ path: "artifacts/screenshots/debug.png" });
+    const balance = page.locator("#money");
+    const save = page.locator("#save");
+    assert.equal(await page.locator("#rate").textContent(), "0");
+    await page.click("#thousand");
+    await page.reload();
+    await page.waitForSelector('[data-ready="true"]');
+    assert.equal(await balance.textContent(), "1.000");
+    await page.click("#en");
+    assert.equal(await balance.textContent(), "1,000");
+    await page.click("#million");
+    await page.click("#multiply");
+    assert.equal(await balance.textContent(), "10.01M");
+    await page.click('[data-speed="100"]');
+    await page.click("#export");
+    const backup = await save.inputValue();
+    assert.equal(JSON.parse(backup).money, 10010000);
+    await page.screenshot({ path: "artifacts/screenshots/english.png" });
+
+    page.on("dialog", (dialog) => dialog.accept());
+    await page.click("#erase");
+    assert.equal(await balance.textContent(), "0");
+    await save.fill(backup);
+    await page.click("#import");
+    assert.equal(await balance.textContent(), "10.01M");
+    await save.fill('{"version":999}');
+    await page.click("#import");
+    assert.equal(await balance.textContent(), "10.01M");
+    await open();
+    assert.equal(await balance.textContent(), "10.01M");
+    assert.equal(await page.locator("html").getAttribute("lang"), "en");
+
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

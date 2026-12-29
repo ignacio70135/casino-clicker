@@ -9,8 +9,12 @@
     <main id="screen">
       <header>
         <h1 data-text="title"></h1>
-        <div class="stat" data-text="money"></div>
-        <div class="stat" data-text="rate"></div>
+        <div class="stat">
+          <span data-text="money"></span><output id="money"></output>
+        </div>
+        <div class="stat">
+          <span data-text="rate"></span><output id="rate"></output>
+        </div>
         <div class="stat" data-text="fame"></div>
       </header>
       <aside id="panel">
@@ -19,7 +23,36 @@
           <button aria-pressed="false" data-text="unlocks"></button>
           <button disabled data-text="bar"></button>
         </div>
-        <h2 data-text="panel"></h2>
+        <h2 id="placeholder" data-text="panel"></h2>
+        <section id="debug" hidden>
+          <h2 data-text="debug"></h2>
+          <div class="row">
+            <button id="thousand" data-text="thousand"></button>
+            <button id="million" data-text="million"></button>
+            <button id="multiply" data-text="multiply"></button>
+          </div>
+          <div class="row">
+            <span data-text="speed"></span>
+            <button data-speed="1" data-text="normal"></button>
+            <button data-speed="10" data-text="fast"></button>
+            <button data-speed="100" data-text="turbo"></button>
+          </div>
+          <button id="erase" data-text="erase"></button>
+        </section>
+        <section id="settings">
+          <div class="row">
+            <span data-text="language"></span>
+            <button id="es" data-text="spanish"></button>
+            <button id="en" data-text="english"></button>
+          </div>
+          <div class="row">
+            <label for="save" data-text="save"></label>
+            <button id="export" data-text="export"></button>
+            <button id="import" data-text="import"></button>
+          </div>
+          <textarea id="save" spellcheck="false"></textarea>
+          <div id="status" role="status"></div>
+        </section>
       </aside>
       <section id="scenes">
         <canvas aria-hidden="true"></canvas>
@@ -27,7 +60,6 @@
         <h2 data-text="slots"></h2>
       </section>
       <footer><strong data-text="news"></strong></footer>
-      <aside id="debug" hidden><h2 data-text="debug"></h2></aside>
     </main>
   </body>
 </html>

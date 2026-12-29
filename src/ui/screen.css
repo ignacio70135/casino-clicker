@@ -72,7 +72,7 @@ footer::before {
   background: currentColor;
   transform: rotate(45deg);
 }
-.stat::after {
+.stat:last-child::after {
   content: "";
   margin-left: auto;
   width: 30px;
@@ -81,7 +81,7 @@ footer::before {
 }
 #panel {
   display: grid;
-  grid-template-rows: 84px 1fr;
+  grid-template-rows: 84px 1fr auto;
   color: #c3a1ff;
   background: #211c35;
   border-color: #66518b;
@@ -145,7 +145,7 @@ h2::after {
   background: currentColor;
   opacity: 0.5;
 }
-#panel h2 {
+#panel h2:not([hidden]) {
   font-size: 30px;
   letter-spacing: 2px;
   gap: 18px;
@@ -175,17 +175,63 @@ footer::after {
     transparent 6px 14px
   );
 }
+.stat output {
+  margin-left: auto;
+  color: #faf7ff;
+  font-variant-numeric: tabular-nums;
+}
+[hidden] {
+  display: none !important;
+}
+#debug,
+#settings {
+  display: grid;
+  padding: 24px 30px;
+  gap: 18px;
+  align-content: center;
+  font-size: 24px;
+}
 #debug {
-  position: absolute;
-  top: 174px;
-  right: 54px;
-  width: 336px;
-  height: 210px;
-  background: #100e1df5;
-  border: 3px solid #ffe289;
-  padding: 18px;
   color: #ffe289;
 }
-#debug h2 {
-  font-size: 22px;
+#settings {
+  border-top: 3px solid #494462;
+  background: #1b182d;
+  gap: 14px;
+}
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.row > :first-child:not(button) {
+  width: 136px;
+}
+#settings button,
+#debug button {
+  height: 56px;
+  font-size: 24px;
+}
+#erase {
+  background: #482337;
+  color: #ffadc5;
+  border-color: #914567;
+}
+#save {
+  resize: none;
+  width: 100%;
+  height: 94px;
+  padding: 12px;
+  color: #faf7ff;
+  background: #100e1d;
+  font: 20px/1.4 monospace;
+  border: 2px solid #66518b;
+}
+#save::placeholder {
+  color: #b4aac9;
+}
+#status {
+  min-height: 26px;
+  font-size: 21px;
+  color: #ffe289;
 }
