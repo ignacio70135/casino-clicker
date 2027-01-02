@@ -1,0 +1,15 @@
+{
+  "title": "Casino Clicker",
+  "top": "Barra superior",
+  "money": "Dinero",
+  "rate": "$/s",
+  "fame": "Fama",
+  "panel": "Panel izquierdo",
+  "upgrades": "Mejoras",
+  "unlocks": "Desbloqueos",
+  "bar": "Barra",
+  "casino": "Casino",
+  "slots": "Tragamonedas",
+  "news": "Barra de noticias",
+  "debug": "Debug"
+}
